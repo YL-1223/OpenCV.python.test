@@ -30,6 +30,7 @@ Leftupper,rightdown 矩形的左上角和右下角坐标
 color 线条的颜色
 Thickness 线条的宽度
 """
+
 """
 像图像中添加文字
 cv.putText(img,text,station,font,fontsize,color,thickness,cv.LINE_AA)
