@@ -43,7 +43,12 @@ Matplotlib
 绘图/显示库 图像维度顺序plt.imread/imshow --> HWC 颜色顺序 RGB 
 PyTorch
 深度学习框架 图像维度数据nn.Conv2d要求CHW/BCHW 颜色顺序 跟随输入
+
+CHW = 单张图、(3, 500, 500)，通道在前 → PyTorch 卷积层要求的 channels_first
+BCHW = 一批图、(32, 3, 500, 500)，就是在 CHW 最前面加一个 B 维，表示 32 张图打包处理
+
 """
+
 """
 r = img[:, :, 2] → (500, 500)
 切片：取第 3 个通道的整张平面赋给变量 r
