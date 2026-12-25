@@ -65,3 +65,8 @@ img.transpose(2, 0, 1) → (3, 500, 500) --> 旧轴编号是0=H,1=W,2=C 把通�
 单张图的单个通道（如 R 通道）(H, W) = (500, 500)一张灰度平面
 单张 RGB 图（PyTorch）(C, H, W) = (3, 500, 500)R、G、B 三张平面叠在一起
 """
+
+"""
+cv2.IMREAD_COLOR 彩色图像
+cv2.IMREAD_GRAYSCALE 灰度图像
+"""
