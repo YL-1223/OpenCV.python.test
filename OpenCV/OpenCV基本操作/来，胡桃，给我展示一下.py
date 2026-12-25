@@ -5,7 +5,13 @@
 最后通过网络编程传给yolo识别组识别
 """
 import cv2 as cv
-import numpy as np
-import matplotlib.pyplot as plt
-aa = np.zeros((513,513,3),np.uint8)
-cv.line()
+
+def op(h,name):
+    h2 = cv.imread(h,cv.IMREAD_GRAYSCALE) #可以在读取图片中加入cv2.IMREAD_GRAYSCALE让其转换图像类型
+    if h2 is None: #is是半段是不是同一个对象 ==是判断是不是同一个值
+        print(f"{h}读取失败")
+        return
+    cv.imshow(name, h2)
+    cv.waitKey(0)
+    cv.destroyAllWindows()
+op(h=r"D:\YLQF1\Pictures\qyn\1277.png",name='jj')
