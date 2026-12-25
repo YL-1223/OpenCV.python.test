@@ -53,5 +53,5 @@ cv2.imwrite()
 文件名 要保存在哪
 要保存的图像
 """
-cv.imwrite("D:\YLQF1\Pictures\opencv.png",ceshi)
+#cv.imwrite("D:\YLQF1\Pictures\opencv.png",ceshi)
 
