@@ -84,3 +84,22 @@ cvtColor（转换时）：用 cv2.COLOR_XXX 常量决定转换的方向和算法
 
 注意imread是读图而不是转换
 """
+
+"""
+cv.imencode('.png',hh)[1].tofile("实验保存的图片/图像读取保存等操作流程详解_图片/图像实验.png")
+把图像编码成 PNG 字节 → 取出字节数据 → 直接写到磁盘
+cv.imencode('.png',hh)把图像编码成内存中的文件字节
+把Numpy图像矩阵hh压缩编码成指定格式(.png) 但不写文件 只放回内存
+它返回的是一个两项元组(succes,buf),Python 函数只能 return 一个东西，想返回多项就打包成元组，调用时再解包
+返回的是[0]编码是否成功,[1]编码后完整PNG字节流 等价于[整个.png文件的内容]
+
+.tofile(path)：NumPy 数组的「按原始字节写文件」
+把数组里的字节原封不动写进文件 不做任何加工
+buf里装的是完整的PNG文件字节 tofile一写，磁盘上就是一个合法可打开的.png文件
+
+区别:
+np.save(path, arr)：会额外加 .npy 格式头，保存的是数组本身，不是图片；
+cv2.imwrite(path, hh)：OpenCV 一步完成「编码 + 写文件」，但 Windows 下不支持中文路径。
+
+
+"""
