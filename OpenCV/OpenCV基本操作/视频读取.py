@@ -19,8 +19,8 @@ while open: #遍历每一帧组成一个视频
     if frame is None:
         break
     if ret == True:
-        # gray = cv.cvtColor(frame,cv.COLOR_BGR2GRAY) #转换成灰度图
-        cv.imshow('chuangkou',frame)
+        gray = cv.cvtColor(frame,cv.COLOR_BGR2GRAY) #转换成灰度图
+        cv.imshow('chuangkou',gray)
         if cv.waitKey(100) & 0xFF == ord('j'):
             break
 
