@@ -102,4 +102,47 @@ np.save(path, arr)：会额外加 .npy 格式头，保存的是数组本身，�
 cv2.imwrite(path, hh)：OpenCV 一步完成「编码 + 写文件」，但 Windows 下不支持中文路径。
 
 
+读中文路径图片:
+improt cv2，numpy as np
+img = cv2.imdecode(np.fromfile(path, dtype=np.uint8), cv2.IMREAD_GRAYSCALE)
+np.fromfile是读成字节数组 cv2.imdecode解码回图像矩阵 和imencode+tofile正好为互逆操作
+tofile不会自动建文件夹
+
+完整读取中文路径写法
+import cv2 as cv
+import os
+
+path = "实验保存的图片/图像读取保存等操作流程详解_图片/图像实验.png"
+os.makedirs(os.path.dirname(path), exist_ok=True)   # 目录不存在时先创建，否则 tofile 会报错
+
+success, buf = cv.imencode('.png', hh)
+if success:
+    buf.tofile(path)
+    print("保存成功")
+else:
+    print("编码失败，检查 hh 是否为有效图像")
+    
+
+os 是 Python 的标准库模块（operating system，操作系统接口）
+专门用来和 Windows / Linux 系统打交道：读写文件、创建删除文件夹、处理路径等
+
+import os
+
+path = "实验保存的图片/图像读取保存等操作流程详解_图片/图像实验.png"
+os.makedirs(os.path.dirname(path), exist_ok=True)
+
+os.path.dirname(path) 取路径中的目录部分（去掉最后的文件名)
+os.makedirs(目录,exist_ok=True) 递归创建多级文件夹 exist_ok=True表示目录在也不报错 直接建立起参数中的目录
+
+os 里后面大概率会用到的几个功能
+import os
+
+os.getcwd()                      # 当前工作目录（PyCharm 运行时通常是项目根目录）
+os.path.exists(path)             # 判断文件/文件夹是否存在 → True/False
+os.path.isdir(path)              # 判断是不是文件夹
+os.listdir("实验保存的图片")      # 列出目录下的所有文件名
+os.path.join("实验保存的图片", "图像实验.png")   # 拼接路径，自动补正确的斜杠
+os.mkdir("新文件夹")              # 创建单层文件夹（父目录必须已存在）
+os.makedirs("a/b/c", exist_ok=True)  # 创建多层文件夹
+os.remove(path)                  # 删除文件
 """
