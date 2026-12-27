@@ -146,3 +146,25 @@ os.mkdir("新文件夹")              # 创建单层文件夹（父目录必须�
 os.makedirs("a/b/c", exist_ok=True)  # 创建多层文件夹
 os.remove(path)                  # 删除文件
 """
+
+"""
+如果想控制图像窗口大小
+cv.namedWindow('窗口名', cv.WINDOW_NORMAL)  # 声明窗口可手动缩放
+cv.resizeWindow('窗口名', 960, 540)          # 设定初始大小（宽, 高）
+
+规则:
+namedWindow 必须在 imshow 之前调用，且窗口名要和 imshow('窗口名', ...) 完全一致
+不写 WINDOW_NORMAL 的话默认是 WINDOW_AUTOSIZE，resizeWindow 会被忽略，窗口死跟着图像原尺寸走
+窗口创建一次就够，放在循环外面，不用每帧重复调
+
+
+改图像和改窗口对比
+namedWindow + resizeWindow窗口容器图像被拉伸填满窗口，比例不对会变形
+cv.resize(frame, (960, 540))图像像素本身再 imshow 显示，图像尺寸真的变了
+
+推荐按原画面的宽高比来设窗口尺寸（比如 1920×1080 → 960×540，同是 16:9）
+这样用 resizeWindow 也不会变形。想保持比例缩放，还可以加：
+cv.setWindowProperty('chuangkou', cv.WND_PROP_ASPECT_RATIO, cv.WINDOW_KEEPRATIO)
+
+
+"""
