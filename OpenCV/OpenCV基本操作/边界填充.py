@@ -3,7 +3,7 @@ import cv2 as cv
 import matplotlib.pyplot as plt
 
 规定上下左右填充多少
-bb = cv.imread(r'D:\YLQF1\Pictures\qyn\1277.png')
+bb = cv.imread(r'D:\\YLQF1\\Pictures/qyn/1277.png') 用r''和\\还有/可以消除转义符影响
 shang, xia, zuo, you = (50, 50, 50, 50)
 
 
