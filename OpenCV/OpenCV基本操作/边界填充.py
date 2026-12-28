@@ -13,19 +13,23 @@ c = cv.copyMakeBorder(bb, shang, xia, zuo, you, cv.BORDER_REFLECT_101)
 d = cv.copyMakeBorder(bb, shang, xia, zuo, you, cv.BORDER_WRAP)
 e = cv.copyMakeBorder(bb, shang, xia, zuo, you, cv.BORDER_CONSTANT, value=(0, 0, 0)) 参数要写，不写默认黑色
 
-
-plt.subplot(231), plt.imshow(bb, cmap='gray'), plt.title('Original')
+开始规定展出  subplot(231) 是规定在同一窗口图片分为两行三列 1表示从左往右第一个位置
+plt.subplot(231), plt.imshow(bb, cmap='gray'), plt.title('Original') title是给图片加标题
 plt.subplot(232), plt.imshow(a, cmap='gray'), plt.title('REPLICATE')
 plt.subplot(233), plt.imshow(b, cmap='gray'), plt.title('REFLECT')
 plt.subplot(234), plt.imshow(c, cmap='gray'), plt.title('REFLECT_101')
 plt.subplot(235), plt.imshow(d, cmap='gray'), plt.title('WRAP')
 plt.subplot(236), plt.imshow(e, cmap='gray'), plt.title('CONSTANT')
 
-plt.show()
+plt.show() 展示全部图片
 
+
+BORDER_REPLICATE：复制法，也就是复制最边缘像素。
+BORDER_REFLECT：反射法，对感兴趣的图像中的像素在两边进行复制。例如：fedcba|abcdefgh|hgfedcb
+BORDER_REFLECT_101：反射法，也就是以最边缘像素为轴，对称。例如：gfedcb|abcdefgh|gfedcb
+BORDER_WRAP：外包装法。例如：cdefgh|abcdefgh|abcdefg
+BORDER_CONSTANT：常量法，常数值填充。
 """
-
-
 
 import cv2 as cv
 import matplotlib.pyplot as plt
