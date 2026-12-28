@@ -1,4 +1,29 @@
+"""
+import cv2 as cv
+import matplotlib.pyplot as plt
 
+规定上下左右填充多少
+bb = cv.imread(r'D:\YLQF1\Pictures\qyn\1277.png')
+shang, xia, zuo, you = (50, 50, 50, 50)
+
+
+a = cv.copyMakeBorder(要导入的图片, shang, xia, zuo, you, cv.BORDER_填充方式)
+b = cv.copyMakeBorder(bb, shang, xia, zuo, you, cv.BORDER_REFLECT)
+c = cv.copyMakeBorder(bb, shang, xia, zuo, you, cv.BORDER_REFLECT_101)
+d = cv.copyMakeBorder(bb, shang, xia, zuo, you, cv.BORDER_WRAP)
+e = cv.copyMakeBorder(bb, shang, xia, zuo, you, cv.BORDER_CONSTANT, value=(0, 0, 0)) 参数要写，不写默认黑色
+
+
+plt.subplot(231), plt.imshow(bb, cmap='gray'), plt.title('Original')
+plt.subplot(232), plt.imshow(a, cmap='gray'), plt.title('REPLICATE')
+plt.subplot(233), plt.imshow(b, cmap='gray'), plt.title('REFLECT')
+plt.subplot(234), plt.imshow(c, cmap='gray'), plt.title('REFLECT_101')
+plt.subplot(235), plt.imshow(d, cmap='gray'), plt.title('WRAP')
+plt.subplot(236), plt.imshow(e, cmap='gray'), plt.title('CONSTANT')
+
+plt.show()
+
+"""
 
 
 
