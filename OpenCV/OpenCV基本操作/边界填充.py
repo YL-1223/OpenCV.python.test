@@ -36,6 +36,7 @@ import matplotlib.pyplot as plt
 
 # 1. 读取图片与设置参数
 bb = cv.imread(r"D:\YLQF1\Pictures\qyn\1277.png")
+bb = cv.cvtColor(bb, cv.COLOR_BGR2RGB)  #原本opencv里的BGR转化成RGB 不加这个容易变色 b和r颜色交换的那种
 shang, xia, zuo, you = (50, 50, 50, 50)
 
 # 2. 边界填充（注意加上 BORDER_ 前缀）
@@ -54,3 +55,14 @@ plt.subplot(235), plt.imshow(d, cmap='gray'), plt.title('WRAP')
 plt.subplot(236), plt.imshow(e, cmap='gray'), plt.title('CONSTANT')
 
 plt.show()
+
+
+"""
+OpenCV（cv.imread）：
+默认读取图片的顺序是 BGR（蓝、绿、红）。这是历史遗留原因，早期很多摄像头硬件默认输出这个顺序810。
+Matplotlib（你plt.imshow）：
+默认显示图片的顺序是 RGB（红、绿、蓝），这也是我们日常显示器和网页的标准顺序23。
+
+2. 【关键修复】将 BGR 转换为 RGB 格式
+bb_rgb = cv.cvtColor(bb, cv.COLOR_BGR2RGB) 加在bb赋值之后
+"""
