@@ -7,7 +7,7 @@ cat = img[0:200,0:200]
 cv2.imshow('cat',cat)
 """
 hh = cv.imread(r"D:\YLQF1\Pictures\qyn\1316659.jpeg")
-bb = hh[0:200,0:200]
+bb = hh[200:400,200:400]
 cv.namedWindow('bb', cv.WINDOW_NORMAL)  # 声明窗口可手动缩放
 cv.resizeWindow('bb', 960, 540)          # 设定初始大小（宽, 高）
 
@@ -41,13 +41,22 @@ cur_img[:,:,1] = 0
 cur_img[:,:,2] = 0
 cv_show('B',cur_img)
 """
-b,g,r = cv.split(hh)
-h = cv.merge(b,g,r)
+# b,g,r = cv.split(hh) #对了，这个的值不能和下面的拆分颜色通道混用 可以说和下面的颜色拆分是相互独立的代码
+# h = cv.merge(b,g,r)
 
-b1 = h.copy()
-b1[:,:,0] = 0
-b1[:,:,1] = 0
-cv.imshow('R',b1)
+cv.namedWindow('B', cv.WINDOW_NORMAL)  # 声明窗口可手动缩放
+cv.resizeWindow('B', 960, 540)          # 设定初始大小（宽, 高）
+
+b1 = hh.copy()
+b1[:,:,1] = 0 #抹掉G
+b1[:,:,2] = 0 #抹掉R
+cv.imshow('B',b1)
+
+"""
+[:,:,通道数]=[第一维度-所有行,第二维度-所有列,第三维度-通道]
+b1[:,:,0]=0; b1[:,:,1]=0 → 抹掉 B、G → 剩下标 2 = R（纯红）
+b1[:,:,0]=0; b1[:,:,2]=0 → 抹掉 B、R → 剩下标 1 = G（纯绿）
+"""
 
 cv.waitKey(0)
 cv.destroyAllWindows()
