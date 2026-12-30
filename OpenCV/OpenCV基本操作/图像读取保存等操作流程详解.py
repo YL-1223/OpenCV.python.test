@@ -40,7 +40,7 @@ hh = op1(h=r"D:\YLQF1\Pictures\qyn\1277.png",name='j')
 """
 如果你以后必须要用中文保存，可以使用 cv.imencode 结合 tofile 的方法:
 # 假设 hh 是你的图片数据
-# 1. 先将图片编码为内存中的二进制数据
+# 1. 先将图片编码(imencode)为内存中的二进制数据,此时里面有两数据，一个是图片形式，一个是图片本身
 # 2. 使用 numpy 的 tofile 方法写入文件，完美支持中文路径
 cv.imencode('.png',hh)[1].tofile("中文图像名称.png")
 """
