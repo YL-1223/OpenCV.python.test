@@ -15,7 +15,7 @@ conda env list
 
 在新环境里装包
 conda activate 环境名
-pip install opencv-python numpy matplotilb -->一次装三个opencv常用库
+pip install (opencv-python numpy matplotilb) -->一次装三个opencv常用库 括号就是装包的位置
 -i https://pypi.tuna.tsinghua.edu.cn/simple -->这是清华镜像源
 install是下载的关键字
 
